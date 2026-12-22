@@ -14,7 +14,8 @@ app.disable('x-powered-by');
 app.use('/api', (req,res,next)=>{
   res.set('Cache-Control','no-store');
   const origin=req.get('origin');
-  if(req.method==='POST' && origin && origin!==req.protocol+'://'+req.get('host')){
+  const allowedOrigin=process.env.RENDER_EXTERNAL_URL || req.protocol+'://'+req.get('host');
+  if(req.method==='POST' && origin && origin!==allowedOrigin){
     return res.status(403).json({error:'Open the workspace to submit documents.'});
   }
   next();
@@ -79,4 +80,5 @@ app.use((err,req,res,next)=>{
   const message=err.code==='LIMIT_FILE_SIZE'?'Each file must be 3 MB or smaller.':err.message;
   res.status(known?400:500).json({error:known?message:'Report processing failed. Please try again.'});
 });
-app.listen(process.env.PORT||3000,'127.0.0.1',()=>console.log('ResumeLens running at http://127.0.0.1:'+(process.env.PORT||3000)));
+const host=process.env.RENDER ? '0.0.0.0' : '127.0.0.1';
+app.listen(process.env.PORT||3000,host,()=>console.log('ResumeLens is listening on port '+(process.env.PORT||3000)));

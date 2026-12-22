@@ -20,9 +20,9 @@ export function reportDocument(report) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>Folio · Résumé match report</title>
+<title>ResumeLens · Résumé match report</title>
 <style>*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#202532;max-width:850px;margin:40px auto;padding:0 20px}h1{line-height:1.15}h2{font-size:1.22rem;margin-top:2rem}strong.score{color:#52408c;font-size:2rem}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:left;border-bottom:1px solid #ccd0da;vertical-align:top;overflow-wrap:anywhere}.feedback{white-space:pre-wrap}tr{break-inside:avoid}@media print{body{margin:0}h2{break-after:avoid}}</style>
-</head><body><header>Folio</header><main><h1>Résumé match report</h1><strong class="score">${score}</strong>
+</head><body><header>ResumeLens</header><main><h1>Résumé match report</h1><strong class="score">${score}</strong>
 <p>${report.role ? 'Role profile · ' + escapeHtml(report.role) : ''}</p><p>${report.score === null ? 'No recognized skills found in the job description.' : report.matched + ' of ' + report.items.length + ' recognized job skills appear in your résumé.'}</p>
 ${rows ? '<h2>Match evidence</h2><table><thead><tr><th>Skill</th><th>Status</th><th>Evidence</th></tr></thead><tbody>' + rows + '</tbody></table>' : ''}
 ${advice}${feedback}${report.aiError ? '<p>' + escapeHtml(report.aiError) + '</p>' : ''}</main></body></html>`;
@@ -33,7 +33,7 @@ export function downloadReport(report) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'folio-match-report' + (report.id ? '-' + report.id.slice(0, 8) : '') + '.html';
+  link.download = 'resumelens-match-report' + (report.id ? '-' + report.id.slice(0, 8) : '') + '.html';
   document.body.append(link);
   link.click();
   link.remove();

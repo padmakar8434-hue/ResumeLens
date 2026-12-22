@@ -79,4 +79,4 @@ app.use((err,req,res,next)=>{
   const message=err.code==='LIMIT_FILE_SIZE'?'Each file must be 3 MB or smaller.':err.message;
   res.status(known?400:500).json({error:known?message:'Report processing failed. Please try again.'});
 });
-app.listen(process.env.PORT||3000,'127.0.0.1',()=>console.log('Folio running at http://127.0.0.1:'+(process.env.PORT||3000)));
+app.listen(process.env.PORT||3000,'127.0.0.1',()=>console.log('ResumeLens running at http://127.0.0.1:'+(process.env.PORT||3000)));

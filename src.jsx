@@ -78,7 +78,7 @@ function App(){
    setReport(r);showView('report', r);window.scrollTo(0,0);
   }catch(err){setError(err.message||'Analysis failed. Try again.')}finally{setBusy(false)}
  }
- return <><header><div className="bar"><div className="brand"><i aria-hidden="true"><em/><em/><em/></i>Folio</div><nav aria-label="Analysis views">{Object.keys(views).map(v=><button key={v} className={view===v?'selected':''} aria-current={view===v?'page':undefined} disabled={busy||(v==='report'&&!report)} onClick={()=>showView(v)}><span aria-hidden="true">{symbols[v]}</span>{views[v][0]}</button>)}</nav></div></header><main>
+ return <><header><div className="bar"><div className="brand"><i aria-hidden="true"><em/><em/><em/></i>ResumeLens</div><nav aria-label="Analysis views">{Object.keys(views).map(v=><button key={v} className={view===v?'selected':''} aria-current={view===v?'page':undefined} disabled={busy||(v==='report'&&!report)} onClick={()=>showView(v)}><span aria-hidden="true">{symbols[v]}</span>{views[v][0]}</button>)}</nav></div></header><main>
  <div className="hero"><div><h1>{views[view][1]}<span>.</span></h1><p>{views[view][2]}</p></div><Signal/></div>
  {error&&<p role="alert">{error}</p>}
  {view==='home'?<Home go={showView}/>:view==='sample'?<Sample go={showView}/>:view==='builder'?<Builder onCheck={text=>{setResume({text,file:null});showView('workspace')}}/>:view==='report'&&report?<Report r={report}/>:<form onSubmit={submit}><div className="sectionhead"><h2>Analysis workspace</h2><button className="example" type="button" disabled={busy} onClick={()=>{setResume({text:example[0],file:null});setJob({text:example[1],file:null});setError('')}}>Load example <span>↗</span></button></div>

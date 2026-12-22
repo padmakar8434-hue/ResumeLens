@@ -1,4 +1,4 @@
-# Folio · AI Résumé Analyzer and Job Match Platform
+# ResumeLens · AI Résumé Analyzer and Job Match Platform
 
 Run locally with Node.js 24 and npm. From this folder:
 
